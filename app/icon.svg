@@ -1,0 +1,16 @@
+<svg viewBox="14 30 132 132" xmlns="http://www.w3.org/2000/svg">
+  <rect x="14" y="30" width="132" height="132" rx="20" fill="#07090F" />
+  <polygon points="32,68 52,68 43,44" fill="#5DCAA5" stroke="#1D9E75" stroke-width="1.5" />
+  <polygon points="108,68 128,68 117,44" fill="#5DCAA5" stroke="#1D9E75" stroke-width="1.5" />
+  <rect x="28" y="66" width="104" height="70" rx="14" fill="#5DCAA5" stroke="#1D9E75" stroke-width="2" />
+  <path d="M40,96 Q54,86 68,96" fill="none" stroke="#085041" stroke-width="3" stroke-linecap="round" />
+  <path d="M92,96 Q106,86 120,96" fill="none" stroke="#085041" stroke-width="3" stroke-linecap="round" />
+  <circle cx="32" cy="72" r="5" fill="#1D9E75" opacity=".7" />
+  <circle cx="128" cy="72" r="5" fill="#1D9E75" opacity=".7" />
+  <polygon points="80,110 70,122 90,122" fill="#0F6E56" />
+  <path d="M60,130 Q80,144 100,130" fill="none" stroke="#0F6E56" stroke-width="2" stroke-linecap="round" />
+  <circle cx="38" cy="114" r="2.5" fill="#0F6E56" opacity=".4" />
+  <circle cx="46" cy="114" r="2.5" fill="#0F6E56" opacity=".4" />
+  <circle cx="114" cy="114" r="2.5" fill="#0F6E56" opacity=".4" />
+  <circle cx="122" cy="114" r="2.5" fill="#0F6E56" opacity=".4" />
+</svg>

@@ -1,0 +1,137 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,300..900,0..100&family=JetBrains+Mono:wght@300;400;500;600&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #06080D;
+  --bg-deep: #04050A;
+  --surface: #0B111C;
+  --card: #0F1726;
+  --border: #1B2740;
+  --border-hi: #2A3F60;
+  --text: #ECF1F7;
+  --text-muted: #7E8FA4;
+  --text-dim: #3D4A5E;
+  --accent: #2DE0A6;
+  --accent-hi: #6EF2C4;
+  --accent-dim: #0E7053;
+  --accent-glow: 45 224 166;
+  --signal-amber: #F0A437;
+  --signal-red: #F25555;
+}
+
+html, body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 14px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "ss01", "cv11";
+  overflow-x: hidden;
+}
+
+html { scroll-behavior: smooth; }
+
+/* Prevent long unbreakable strings (addresses, hashes) from forcing horizontal scroll */
+@media (max-width: 640px) {
+  .break-all-mobile { word-break: break-all; }
+}
+
+/* Editorial display face — Fraunces, variable opsz + SOFT */
+.font-display {
+  font-family: "Fraunces", "Times New Roman", serif;
+  font-variation-settings: "opsz" 144, "SOFT" 30;
+  letter-spacing: -0.02em;
+}
+
+::selection { background: var(--accent-dim); color: #fff; }
+
+/* Layered atmospheric background */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(var(--accent-glow) / 0.06), transparent 60%),
+    radial-gradient(ellipse 100% 80% at 50% 100%, rgba(0, 0, 0, 0.6), transparent 70%);
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.4;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.45 0'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>");
+}
+
+.bg-grid {
+  background-image:
+    linear-gradient(rgba(27, 39, 64, 0.35) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(27, 39, 64, 0.35) 1px, transparent 1px);
+  background-size: 64px 64px;
+  background-position: -1px -1px;
+}
+
+.bg-dot {
+  background-image: radial-gradient(circle at 1px 1px, rgba(42, 63, 96, 0.5) 1px, transparent 0);
+  background-size: 28px 28px;
+}
+
+.ekg-path { stroke-dasharray: 1200; stroke-dashoffset: 1200; }
+.ekg-dot { opacity: 0; }
+
+/* One-shot orchestrated reveal */
+@keyframes reveal-up {
+  from { opacity: 0; transform: translateY(14px); filter: blur(6px); }
+  to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+@keyframes reveal-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes scan {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(100vh); }
+}
+
+.reveal {
+  opacity: 0;
+  animation: reveal-up 900ms cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+.reveal-1 { animation-delay: 80ms; }
+.reveal-2 { animation-delay: 220ms; }
+.reveal-3 { animation-delay: 380ms; }
+.reveal-4 { animation-delay: 560ms; }
+.reveal-5 { animation-delay: 760ms; }
+
+/* Subtle slow scanline for terminal atmosphere */
+.scanline::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(var(--accent-glow) / 0.4), transparent);
+  animation: scan 8s linear infinite;
+  pointer-events: none;
+}
+
+/* Marker — small underline accent for editorial headings */
+.mark-accent {
+  background-image: linear-gradient(transparent 68%, rgba(var(--accent-glow) / 0.35) 68%, rgba(var(--accent-glow) / 0.35) 92%, transparent 92%);
+  background-repeat: no-repeat;
+  padding: 0 0.1em;
+}
+
+/* scrollbar */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--border-hi); }

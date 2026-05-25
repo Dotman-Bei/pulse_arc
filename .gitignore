@@ -1,0 +1,9 @@
+node_modules
+.next
+out
+.env*.local
+*.log
+.chrome-profile*
+.edge-profile*
+tsconfig.tsbuildinfo
+.DS_Store
